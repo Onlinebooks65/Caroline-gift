@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Caroline my love ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #2b0a0a 0%, #4a1a1a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            padding: 12px;
+        }
+
+        .romantic-container {
+            width: 100%;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        .led-phone {
+            background: rgba(255, 220, 220, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 48px 48px 32px 32px;
+            padding: 20px 16px 30px 16px;
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.4),
+                0 0 0 2px #ffaaaa inset,
+                0 0 30px #ff6666;
+            border: 1px solid #ff9999;
+        }
+
+        .canvas-wrapper {
+            border-radius: 36px 36px 24px 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px #330000;
+            position: relative;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 380 / 600;
+            background: #1f0a0a;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .love-message {
+            text-align: center;
+            margin: 18px 8px 10px 8px;
+            padding: 18px 12px;
+            background: rgba(255, 180, 180, 0.2);
+            backdrop-filter: blur(5px);
+            border-radius: 60px;
+            border: 2px solid #ffaaaa;
+            box-shadow: 0 5px 15px #ff333350;
+        }
+
+        .love-message .line1 {
+            font-size: 1.9rem;
+            font-weight: 400;
+            color: #fff5f5;
+            text-shadow: 0 0 12px #ff4d4d, 0 0 30px #ff1a1a;
+            letter-spacing: 3px;
+            font-family: 'Brush Script MT', cursive, serif;
+            margin-bottom: 6px;
+        }
+
+        .love-message .line2 {
+            font-size: 2.4rem;
+            font-weight: bold;
+            color: #ffeeee;
+            text-shadow: 0 0 20px #ff4d4d, 0 0 45px #ff0000;
+            font-family: 'Brush Script MT', cursive;
+            margin: 5px 0;
+        }
+
+        .love-message .line3 {
+            font-size: 1.6rem;
+            color: #ffdddd;
+            text-shadow: 0 0 15px #ff6666;
+            font-family: 'Georgia', serif;
+            border-top: 2px dotted #ff9999;
+            border-bottom: 2px dotted #ff9999;
+            padding: 10px 0;
+            margin: 12px 0 6px 0;
+        }
+
+        .love-message .shayo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ffffff;
+            text-shadow: 0 0 12px #ff4d4d, 0 0 35px #ff1a1a;
+            font-family: 'Brush Script MT', cursive;
+            margin-top: 8px;
+        }
+
+        /* BIG LOVE div removed */
+
+        .touch-hint {
+            text-align: center;
+            margin: 18px 0 5px 0;
+            color: #ffdddd;
+            font-size: 1.25rem;
+            font-family: 'Georgia', serif;
+            background: rgba(70, 20, 20, 0.5);
+            padding: 12px;
+            border-radius: 50px;
+            backdrop-filter: blur(4px);
+            border: 1px solid #ff8888;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-style: italic;
+        }
+
+        .touch-hint span {
+            font-size: 2rem;
+            filter: drop-shadow(0 0 8px gold);
+        }
+
+        /* romantic floating hearts background (red theme) */
+        .heart-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.2;
+            background: radial-gradient(circle at 20% 40%, #ff6b6b 3%, transparent 3.5%),
+                        radial-gradient(circle at 80% 70%, #ff8888 5%, transparent 6%),
+                        radial-gradient(circle at 30% 80%, #ff9999 4%, transparent 5%),
+                        radial-gradient(circle at 70% 20%, #ff5a5a 6%, transparent 7%);
+            background-size: 200px 200px;
+        }
+    </style>
+</head>
+<body>
+    <div class="heart-bg"></div>
+    <div class="romantic-container">
+        <div class="led-phone">
+            <div class="canvas-wrapper">
+                <canvas id="heartCanvas" width="380" height="600"></canvas>
+            </div>
+            
+            <div class="love-message">
+                <div class="line1">my dearest</div>
+                <div class="line2">Caroline ❤️</div>
+                <div class="line3">every beat of my heart whispers your name</div>
+                <div class="shayo">from Shayo</div>
+                <!-- BIG LOVE badge removed -->
+            </div>
+            
+            <div class="touch-hint">
+                <span>✨</span> touch the screen for shining magic <span>✨</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const canvas = document.getElementById('heartCanvas');
+            const ctx = canvas.getContext('2d');
+
+            // ========== ROMANTIC WORDS for Caroline ==========
+            const tenderMessages = [
+                "my soulmate",
+                "my forever",
+                "my angel",
+                "sweet Caroline",
+                "my treasure",
+                "my one true love",
+                "you complete me",
+                "my princess",
+                "my heart's home",
+                "beautiful Caroline",
+                "my dream come true",
+                "my everything"
+            ];
+            
+            const sweetNothings = [
+                "I love you more",
+                "endless love",
+                "always yours",
+                "you are my sun",
+                "my only love",
+                "with all my heart",
+                "madly in love",
+                "you + me forever",
+                "my better half",
+                "kiss kiss"
+            ];
+
+            // ========== SHINING STARS (sparkles) ==========
+            let sparkles = [];
+            const MAX_SPARKLES = 400;
+            
+            // colors: reds, roses, soft reds, gold (red theme)
+            const romanticColors = [
+                '#ffb3b3', '#ff9999', '#ff8080', '#ff6666', 
+                '#ff4d4d', '#ff3333', '#ff1a1a', '#ff0000',
+                '#e60000', '#cc0000', '#ffc0c0', '#ffd9d9',
+                '#ffb7b7', '#ffa0a0', '#ffd1d1'
+            ];
+
+            // ========== PHONE-FRIENDLY TOUCH ==========
+            function addSparklesFromTouch(e) {
+                e.preventDefault();  // prevent scrolling on touch
+                
+                const rect = canvas.getBoundingClientRect();
+                const scaleX = canvas.width / rect.width;
+                const scaleY = canvas.height / rect.height;
+
+                let clientX, clientY;
+
+                if (e.touches) {
+                    clientX = e.touches[0].clientX;
+                    clientY = e.touches[0].clientY;
+                } else {
+                    clientX = e.clientX;
+                    clientY = e.clientY;
+                }
+
+                // canvas coordinates
+                const canvasX = (clientX - rect.left) * scaleX;
+                const canvasY = (clientY - rect.top) * scaleY;
+
+                // BURST of shining stars ✨
+                const burstCount = 35 + Math.floor(Math.random() * 40); // 35-75 sparkles
+                
+                for (let i = 0; i < burstCount; i++) {
+                    if (sparkles.length > MAX_SPARKLES + 100) break;
+
+                    const angle = Math.random() * 2 * Math.PI;
+                    const speed = 2 + Math.random() * 10;
+                    const vx = Math.cos(angle) * speed * (0.6 + Math.random() * 0.8);
+                    const vy = Math.sin(angle) * speed * (0.6 + Math.random() * 0.8) - 1.5; // upward bias
+
+                    const colorIndex = Math.floor(Math.random() * romanticColors.length);
+                    
+                    sparkles.push({
+                        x: canvasX + (Math.random() - 0.5) * 130,
+                        y: canvasY + (Math.random() - 0.5) * 100,
+                        vx: vx,
+                        vy: vy,
+                        life: 0.8 + Math.random() * 0.5,
+                        size: 3 + Math.floor(Math.random() * 15),
+                        color: romanticColors[colorIndex],
+                        decay: 0.002 + Math.random() * 0.015,
+                        alpha: 0.9 + Math.random() * 0.4,
+                        shape: Math.random() > 0.6 ? 'star' : 'round'
+                    });
+                }
+            }
+
+            // add touch and click events
+            canvas.addEventListener('click', addSparklesFromTouch);
+            canvas.addEventListener('touchstart', addSparklesFromTouch, { passive: false });
+
+            // ========== UPDATE SPARKLES ==========
+            function updateSparkles() {
+                for (let i = sparkles.length - 1; i >= 0; i--) {
+                    let s = sparkles[i];
+
+                    s.x += s.vx;
+                    s.y += s.vy;
+
+                    // gentle gravity and fade
+                    s.vy += 0.02;
+                    s.vx *= 0.997;
+                    s.vy *= 0.997;
+                    
+                    s.life -= s.decay;
+
+                    // remove if too dead or far outside
+                    if (s.life <= 0.02 || s.y > canvas.height + 150 || s.y < -150 || s.x < -200 || s.x > canvas.width + 200) {
+                        sparkles.splice(i, 1);
+                    }
+                }
+
+                // gentle romantic shimmer - occasional floating sparkles (even without touch)
+                if (Math.random() < 0.08 && sparkles.length < MAX_SPARKLES - 30) {
+                    let randX = Math.random() * canvas.width;
+                    let randY = Math.random() * canvas.height;
+                    
+                    for (let j = 0; j < 3; j++) {
+                        const pastel = romanticColors[Math.floor(Math.random() * romanticColors.length)];
+                        sparkles.push({
+                            x: randX + (Math.random() - 0.5) * 60,
+                            y: randY + (Math.random() - 0.5) * 60,
+                            vx: (Math.random() - 0.5) * 1.2,
+                            vy: (Math.random() - 1) * 1.5,
+                            life: 0.5 + Math.random() * 0.6,
+                            size: 2 + Math.floor(Math.random() * 8),
+                            color: pastel,
+                            decay: 0.002 + Math.random() * 0.01,
+                            shape: 'round'
+                        });
+                    }
+                }
+            }
+
+            // ========== DRAW EVERYTHING (romantic LED video style) ==========
+            function drawRomanticScene() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // ----- soft romantic gradient background (reddish) -----
+                const gradient = ctx.createLinearGradient(0, 0, canvas.width*0.5, canvas.height);
+                gradient.addColorStop(0, '#2f1d1d');
+                gradient.addColorStop(0.4, '#472121');
+                gradient.addColorStop(0.8, '#351f1f');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                // ----- draw floating hearts and LED matrix effect (soft) -----
+                ctx.globalAlpha = 0.15;
+                for (let i = 0; i < 50; i++) {
+                    let x = (i * 27) % canvas.width;
+                    let y = (i * 19) % canvas.height;
+                    ctx.font = '14px "Courier New", monospace';
+                    ctx.fillStyle = '#ffaaaa';
+                    ctx.fillText('❤️', x, y);
+                }
+                ctx.globalAlpha = 1.0;
+
+                // ----- MAIN ROMANTIC MESSAGES (elegant & big) -----
+                ctx.shadowColor = '#ff6666';
+                ctx.shadowBlur = 30;
+                ctx.font = 'bold 32px "Brush Script MT", cursive, serif';
+                ctx.fillStyle = '#fff0f0';
+                ctx.textAlign = 'center';
+                ctx.fillText('Caroline', canvas.width/2, 120);
+                
+                ctx.font = '26px "Brush Script MT", cursive';
+                ctx.fillStyle = '#ffe0e0';
+                ctx.fillText('my love, my light', canvas.width/2, 190);
+                
+                // rotating sweet message
+                const sweetIndex = Math.floor((Date.now() / 800) % tenderMessages.length);
+                ctx.font = '22px "Georgia", serif';
+                ctx.fillStyle = '#ffcccc';
+                ctx.shadowBlur = 25;
+                ctx.fillText(tenderMessages[sweetIndex], canvas.width/2, 270);
+                
+                // another line
+                ctx.font = '20px "Georgia", "Times New Roman", serif';
+                ctx.fillStyle = '#ffb3b3';
+                ctx.fillText('I love you endlessly', canvas.width/2, 340);
+                
+                // from Shayo (prominent) - BIG LOVE removed
+                ctx.font = 'bold 29px "Brush Script MT", cursive';
+                ctx.fillStyle = '#ffffff';
+                ctx.shadowBlur = 35;
+                ctx.shadowColor = '#ff4d4d';
+                ctx.fillText('Shayo', canvas.width/2, 440);
+                
+                // BIG LOVE line completely removed from canvas
+
+                // small LED-style text at bottom (digital kiss)
+                ctx.font = '15px "Courier New", monospace';
+                ctx.fillStyle = '#fba0a0';
+                ctx.shadowBlur = 10;
+                ctx.fillText('for Caroline • forever', canvas.width/2, 570);
+
+                // ----- ADD SHINING SPARKLES (on top of everything) -----
+                ctx.shadowBlur = 20;
+                for (let s of sparkles) {
+                    const alpha = s.life * 0.9;
+                    ctx.shadowColor = '#fff0f0';
+                    
+                    if (s.shape === 'star' && s.size > 6) {
+                        // draw a little star shape ✨
+                        ctx.fillStyle = `rgba(255, 230, 230, ${alpha})`;
+                        ctx.beginPath();
+                        for (let a = 0; a < 5; a++) {
+                            let angle = (a * 0.8 * Math.PI) - 0.5;
+                            let starX = s.x + Math.cos(angle) * s.size * 0.7;
+                            let starY = s.y + Math.sin(angle) * s.size * 0.7;
+                            if (a === 0) ctx.moveTo(starX, starY);
+                            else ctx.lineTo(starX, starY);
+                            
+                            // inner points
+                            angle += 0.4;
+                            starX = s.x + Math.cos(angle) * s.size * 0.3;
+                            starY = s.y + Math.sin(angle) * s.size * 0.3;
+                            ctx.lineTo(starX, starY);
+                        }
+                        ctx.closePath();
+                        ctx.fill();
+                    } else {
+                        // round sparkle
+                        ctx.beginPath();
+                        ctx.arc(s.x, s.y, s.size * 0.5 * s.life, 0, Math.PI * 2);
+                        ctx.fillStyle = s.color || '#ffb3b3';
+                        ctx.fill();
+                        
+                        // inner highlight
+                        ctx.shadowBlur = 30;
+                        ctx.beginPath();
+                        ctx.arc(s.x-1, s.y-1, s.size * 0.2 * s.life, 0, Math.PI*2);
+                        ctx.fillStyle = `rgba(255, 255, 255, ${alpha*0.8})`;
+                        ctx.fill();
+                    }
+                }
+
+                // add LED grid effect VERY subtle (romantic twinkle)
+                ctx.shadowBlur = 0;
+                ctx.globalAlpha = 0.1;
+                ctx.fillStyle = '#ffaaaa';
+                for (let i = 0; i < 15; i++) {
+                    for (let j = 0; j < 25; j++) {
+                        ctx.beginPath();
+                        ctx.arc(i*28 + 10, j*25 + 5, 2, 0, 2*Math.PI);
+                        ctx.fill();
+                    }
+                }
+                ctx.globalAlpha = 1.0;
+            }
+
+            // ========== ANIMATION LOOP ==========
+            function animate() {
+                updateSparkles();
+                drawRomanticScene();
+                requestAnimationFrame(animate);
+            }
+            
+            animate();
+
+            // welcome sparkles after 1 second (romantic surprise)
+            setTimeout(() => {
+                for (let i = 0; i < 30; i++) {
+                    sparkles.push({
+                        x: Math.random() * canvas.width,
+                        y: Math.random() * canvas.height,
+                        vx: (Math.random() - 0.5) * 2.5,
+                        vy: (Math.random() - 0.8) * 2 - 1,
+                        life: 0.7 + Math.random() * 0.6,
+                        size: 4 + Math.floor(Math.random() * 12),
+                        color: romanticColors[Math.floor(Math.random() * romanticColors.length)],
+                        decay: 0.002 + Math.random() * 0.012,
+                        shape: Math.random() > 0.5 ? 'star' : 'round'
+                    });
+                }
+            }, 800);
+        })();
+    </script>
+</body>
+</html>
